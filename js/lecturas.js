@@ -5,8 +5,8 @@
 
 const lecturas = [
     {
-        fecha: "2026-11-25",
-        titulo: "LECTURA 25 DE NOVIEMBRE",
+        fecha: "2026-11-26",
+        titulo: "LECTURA 26 DE NOVIEMBRE",
         youtubeId: "PnFtTHltFyQ",
         categoria: "Lectura diaria",
         descripcion: "Lecturas para el día de hoy."
