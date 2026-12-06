@@ -156,13 +156,7 @@ async function cargarMeses() {
 
         /* Obtener meses únicos */
 
-        const mesesUnicos = [
-            ...new Set(
-                data.map(
-                    item => item.mes
-                )
-            )
-        ];
+            const mesesUnicos = Object.keys(nombresMeses);
 
 
         /* Orden correcto de los meses */
