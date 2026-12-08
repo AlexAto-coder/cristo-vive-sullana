@@ -871,9 +871,25 @@ function crearLecturaEscrita(
                 );
 
 
-                const textoCompleto =
-                    item.texto.trim();
+                let textoCompleto = item.texto.trim();
 
+                let textoNotas = "";
+
+                /* Detectar notas al pie al final del texto */
+
+                const bloqueNotas = textoCompleto.match(
+                    /(?:Footnotes|Notas al pie)\s*:\s*([\s\S]*)$/i
+                );
+
+                if (bloqueNotas) {
+
+                    textoNotas = bloqueNotas[1].trim();
+
+                    textoCompleto = textoCompleto
+                        .substring(0, bloqueNotas.index)
+                        .trim();
+
+                }
 
                 /* =================================================
                    BUSCAR EL COMIENZO REAL DEL VERSÍCULO 1
@@ -1115,6 +1131,63 @@ function crearLecturaEscrita(
 
                     }
                 );
+
+                /* =====================================================
+   MOSTRAR NOTAS AL PIE
+===================================================== */
+
+            if (textoNotas) {
+
+                const seccionNotas =
+                    document.createElement("div");
+
+                seccionNotas.classList.add(
+                    "bible-footnotes"
+                );
+
+                const tituloNotas =
+                    document.createElement("h4");
+
+                tituloNotas.textContent = "Notas al pie";
+
+                seccionNotas.appendChild(tituloNotas);
+
+                /* Separar notas identificadas por letras */
+
+                const partesNotas = textoNotas.split(
+                    /(?:^|\s)([a-z])\.\s*/i
+                );
+
+                for (let i = 1; i < partesNotas.length; i += 2) {
+
+                    const letra = partesNotas[i];
+
+                    const explicacion = partesNotas[i + 1]?.trim();
+
+                    if (!explicacion) continue;
+
+                    const nota = document.createElement("p");
+
+                    nota.classList.add("bible-footnote-entry");
+
+                    const identificador =
+                        document.createElement("strong");
+
+                    identificador.textContent = `[${letra}] `;
+
+                    nota.appendChild(identificador);
+
+                    nota.appendChild(
+                        document.createTextNode(explicacion)
+                    );
+
+                    seccionNotas.appendChild(nota);
+
+                }
+
+                contenidoTexto.appendChild(seccionNotas);
+
+            }
 
 
                 bloque.appendChild(
